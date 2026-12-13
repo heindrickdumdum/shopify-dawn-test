@@ -104,6 +104,47 @@
         "padding_bottom": 36
       }
     },
+    "why_choose_us": {
+      "type": "why-choose-us",
+      "blocks": {
+        "reason_shipping": {
+          "type": "reason",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast shipping",
+            "text": "Your order leaves our warehouse within 24 hours."
+          }
+        },
+        "reason_quality": {
+          "type": "reason",
+          "settings": {
+            "icon": "leaf",
+            "title": "Made to last",
+            "text": "We pick materials that hold up to everyday use."
+          }
+        },
+        "reason_support": {
+          "type": "reason",
+          "settings": {
+            "icon": "heart",
+            "title": "Real support",
+            "text": "Our team answers every message within a day."
+          }
+        }
+      },
+      "block_order": [
+        "reason_shipping",
+        "reason_quality",
+        "reason_support"
+      ],
+      "settings": {
+        "heading": "Why choose us",
+        "heading_size": "h1",
+        "color_scheme": "background-2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "collage": {
       "type": "collage",
       "blocks": {
@@ -358,6 +399,7 @@
     "image_banner",
     "rich_text",
     "featured_collection",
+    "why_choose_us",
     "collage",
     "video",
     "multicolumn",
