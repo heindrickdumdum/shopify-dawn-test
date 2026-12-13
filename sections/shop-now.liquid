@@ -19,6 +19,18 @@
         max-width: 100px;
         max-height: 40px;
     }
+    @media screen and (max-width: 649px){
+        .store-boxes{
+            flex-wrap: wrap;
+        }
+        .multiple-box{
+            width: calc(50% - 10px);
+            min-width: 0;
+        }
+        .multiple-box img{
+            max-width: min(100px, 100%);
+        }
+    }
 {%- endstyle -%}
 <div>
     <h2>{{ section.settings.heading }}</h2>
