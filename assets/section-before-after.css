@@ -25,6 +25,8 @@
 
 .before-after__item {
   position: relative;
+  /* Keeps each label inside its own image, so the divider wipes it away too */
+  isolation: isolate;
   margin: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -192,6 +194,13 @@
   box-shadow: 0 0 0 0.3rem rgb(var(--color-base-background-1)), 0 0 0 0.6rem rgb(var(--color-base-text)),
     0 0 0 0.8rem rgb(var(--color-base-background-1));
   transform: scale(1.08);
+}
+
+/* Forced colors replaces backgrounds and drops shadows, which would hide the line */
+@media (forced-colors: active) {
+  .before-after__handle::before {
+    background: CanvasText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
