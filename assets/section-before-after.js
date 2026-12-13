@@ -13,7 +13,7 @@ if (!customElements.get('before-after-slider')) {
         this.addEventListener('pointerdown', this.onPointerDown);
         this.addEventListener('pointermove', this.onPointerMove);
         this.addEventListener('pointerup', this.onPointerUp);
-        this.addEventListener('pointercancel', this.reset);
+        this.addEventListener('pointercancel', this.onPointerCancel);
         this.addEventListener('lostpointercapture', this.onLostCapture);
         this.range.addEventListener('keydown', this.onKeyDown.bind(this));
         this.range.addEventListener('input', this.render.bind(this));
@@ -52,7 +52,8 @@ if (!customElements.get('before-after-slider')) {
       }
 
       onPointerDown(event) {
-        if (!event.isPrimary || event.button !== 0) return;
+        if (this.dragging || !event.isPrimary || event.button !== 0) return;
+        this.pointerId = event.pointerId;
         this.start = { x: event.clientX, y: event.clientY };
 
         // A mouse jumps straight away. Touch waits, so that a vertical swipe can scroll the page.
@@ -88,12 +89,19 @@ if (!customElements.get('before-after-slider')) {
         this.reset();
       }
 
+      onPointerCancel(event) {
+        // Another pointer being cancelled, such as a second finger, must not end this drag
+        if (event.pointerId === this.pointerId) this.reset();
+      }
+
       onLostCapture(event) {
         // Touch starts with its own capture on the image, which is released when the drag begins
         if (event.target === this) this.reset();
       }
 
       onKeyDown(event) {
+        // Leave browser and system shortcuts alone
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         this.classList.remove('is-pointer');
         const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key];
         if (!step) return;
