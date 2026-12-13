@@ -145,6 +145,20 @@
         "padding_bottom": 36
       }
     },
+    "before_after": {
+      "type": "before-after",
+      "settings": {
+        "heading": "Small pieces, big change",
+        "heading_size": "h1",
+        "text": "Same corner, a few good pieces. Slide to compare.",
+        "before_label": "Before",
+        "after_label": "After",
+        "start_position": 50,
+        "color_scheme": "background-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "collage": {
       "type": "collage",
       "blocks": {
@@ -400,6 +414,7 @@
     "rich_text",
     "featured_collection",
     "why_choose_us",
+    "before_after",
     "collage",
     "video",
     "multicolumn",
