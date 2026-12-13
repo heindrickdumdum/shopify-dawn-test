@@ -2889,6 +2889,37 @@
     },
     "main-reset-password": {
       "name": "Passwort zurücksetzen"
+    },
+    "why_choose_us": {
+      "name": "Why choose us",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "blocks": {
+        "reason": {
+          "name": "Reason",
+          "settings": {
+            "icon": {
+              "label": "Icon"
+            },
+            "image": {
+              "label": "Image",
+              "info": "Optional. Replaces the icon."
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Why choose us"
+      }
     }
   }
 }
