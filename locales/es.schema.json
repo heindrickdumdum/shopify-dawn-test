@@ -358,6 +358,38 @@
     }
   },
   "sections": {
+    "before_after": {
+      "name": "Before and after",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "before_image": {
+          "label": "Before image",
+          "info": "Use two photos of the same size, taken from the same spot. Keep the subject in the centre; edges are cropped."
+        },
+        "after_image": {
+          "label": "After image",
+          "info": "Use two photos of the same size, taken from the same spot. Keep the subject in the centre; edges are cropped."
+        },
+        "before_label": {
+          "label": "Before label"
+        },
+        "after_label": {
+          "label": "After label"
+        },
+        "start_position": {
+          "label": "Starting position",
+          "info": "How much of the before image shows at first."
+        }
+      },
+      "presets": {
+        "name": "Before and after"
+      }
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Relleno de sección",
