@@ -53,6 +53,9 @@
             if before_alt == blank
               assign before_alt = before_label | escape
             endif
+            if before_alt == blank
+              assign before_alt = 'sections.before_after.before_fallback_alt' | t | escape
+            endif
           -%}
           {{
             before_image
@@ -87,6 +90,9 @@
             assign after_alt = after_image.alt | escape
             if after_alt == blank
               assign after_alt = after_label | escape
+            endif
+            if after_alt == blank
+              assign after_alt = 'sections.before_after.after_fallback_alt' | t | escape
             endif
           -%}
           {{

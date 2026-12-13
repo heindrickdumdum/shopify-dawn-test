@@ -235,7 +235,9 @@
       "slider_label": "Compare before and after",
       "value_text": "{{ before }}% before, {{ after }}% after",
       "before_alt": "A cluttered sideboard with tangled bracelets, boxes and a tilted lamp",
-      "after_alt": "The same sideboard, tidy, with bracelets on a stand, a lit lamp and eucalyptus"
+      "after_alt": "The same sideboard, tidy, with bracelets on a stand, a lit lamp and eucalyptus",
+      "before_fallback_alt": "Before image",
+      "after_fallback_alt": "After image"
     },
     "header": {
       "announcement": "Announcement",
