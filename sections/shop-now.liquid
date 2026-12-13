@@ -37,7 +37,7 @@
     <div class="store-boxes">
         {%- for store in section.blocks -%}
             <div style="border-bottom: 4px solid {{ store.settings.border-color }};" class="multiple-box">
-                <img src="{{ store.settings.logo | image_url: width: original }}">
+                <img src="{{ store.settings.logo | image_url: width: original }}" alt="{{ store.settings.brand_name | default: store.settings.logo.alt | escape }}">
             </div>
         {%- endfor -%}
     </div>
@@ -65,6 +65,12 @@
                         "type": "image_picker",
                         "id": "logo",
                         "label": "Logo"
+                    },
+                    {
+                        "type": "text",
+                        "id": "brand_name",
+                        "label": "Brand name",
+                        "info": "Read out by screen readers as the logo's alt text. If empty, the image's own alt text is used."
                     },
                     {
                         "type": "color",

@@ -359,6 +359,7 @@
           "type": "column",
           "settings": {
             "logo": "shopify:\/\/shop_images\/Target.png",
+            "brand_name": "Target",
             "border-color": "#334fb4"
           }
         },
@@ -366,6 +367,7 @@
           "type": "column",
           "settings": {
             "logo": "shopify:\/\/shop_images\/Amazon.png",
+            "brand_name": "Amazon",
             "border-color": "#1773b0"
           }
         },
@@ -373,6 +375,7 @@
           "type": "column",
           "settings": {
             "logo": "shopify:\/\/shop_images\/walmart.png",
+            "brand_name": "Walmart",
             "border-color": "#dd1d1d"
           }
         },
@@ -380,6 +383,7 @@
           "type": "column",
           "settings": {
             "logo": "shopify:\/\/shop_images\/shop.png",
+            "brand_name": "Shop",
             "border-color": "#121212"
           }
         }
