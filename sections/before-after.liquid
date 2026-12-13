@@ -24,7 +24,8 @@
   assign start_position = section.settings.start_position
   assign after_share = 100 | minus: start_position
   assign image_widths = '375, 550, 750, 1100, 1500, 2200'
-  assign image_sizes = '(min-width: 750px) 1100px, 135vw'
+  assign content_width = settings.page_width | minus: 100
+  assign image_sizes = '(min-width: ' | append: settings.page_width | append: 'px) ' | append: content_width | append: 'px, (min-width: 750px) calc(100vw - 100px), 135vw'
 -%}
 
 <div class="before-after color-{{ section.settings.color_scheme }} gradient">
