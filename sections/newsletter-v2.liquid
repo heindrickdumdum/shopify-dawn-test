@@ -21,6 +21,12 @@
     background-color: #f9f9f9;
     border-bottom: 2px solid {{ section.settings.border-color }};
   }
+  /* Two cards per row on phones, so words are not split and the grid fits at 320px */
+  @media screen and (max-width: 649px){
+    #Slider-{{ section.id }} > .grid__item {
+      width: calc(50% - var(--grid-mobile-horizontal-spacing) / 2);
+    }
+  }
 {%- endstyle -%}
 
 <div class="section-{{ section.id }}-padding {% unless section.settings.full_width %} page-width{% endunless %}">
@@ -81,7 +87,6 @@
                 {%- if block.settings.link_label != blank -%}
                   <a class="link animate-arrow" {% if block.settings.link == blank %}role="link" aria-disabled="true"{% else %}href="{{ block.settings.link }}"{% endif %}>{{ block.settings.link_label | escape }}<span class="icon-wrap">&nbsp;{% render 'icon-arrow' %}</span></a>
                 {%- endif -%}
-                <p>{{ block.settings.border-color }}</p>
               </div>
             </div>
           </li>
