@@ -4,7 +4,9 @@
     padding-bottom: {{ section.settings.padding_bottom }}px;
     }
     .newsletter-v2{
+        {%- if section.settings.image_with_text_image != blank %}
         background-image: url("{{ section.settings.image_with_text_image | image_url }}");
+        {%- endif %}
         background-size: cover;
         background-position: center;
     }
@@ -27,7 +29,6 @@
     <p>{{section.settings.footer_linklist_desc}}</p>
     {% endif%}
     <h2>{{section.settings.footer_linklist_title}}</h2>
-    <!-- <img src="{{ section.settings.image_with_text_image | image_url: width: 1500 }}"> -->
     <p>{{section.settings.sizes}}</p>
   </div>
   <slider-component class="slider-mobile-gutter">
