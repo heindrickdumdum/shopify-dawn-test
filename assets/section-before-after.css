@@ -1,0 +1,233 @@
+.before-after__header {
+  max-width: 60rem;
+  margin: 0 auto 2.4rem;
+  text-align: center;
+}
+
+.before-after__header .title {
+  margin: 0;
+}
+
+.before-after__text {
+  margin: 0.8rem 0 0;
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.before-after__stage {
+  --pos: 0.5;
+  --knob: 4.8rem;
+  --x: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--pos));
+  display: grid;
+  gap: 0.8rem;
+  position: relative;
+}
+
+.before-after__item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--media-radius);
+}
+
+.before-after__img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* The chips sit on photos, so they use the same two theme colours in every scheme. */
+.before-after__label {
+  position: absolute;
+  top: 1.2rem;
+  z-index: 1;
+  max-width: calc(50% - 1.8rem);
+  overflow-wrap: anywhere;
+  padding: 0.4rem 1.2rem;
+  border-radius: var(--badge-corner-radius);
+  background: rgb(var(--color-base-background-1));
+  color: rgb(var(--color-base-text));
+  font-size: 1.3rem;
+  line-height: 1.6;
+  box-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.before-after__item--before .before-after__label {
+  left: 1.2rem;
+}
+
+.before-after__item--after .before-after__label {
+  right: 1.2rem;
+}
+
+.before-after__range,
+.before-after__handle {
+  display: none;
+}
+
+/* Slider layout, only with JavaScript */
+.js .before-after__stage {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: var(--media-border-width) solid rgba(var(--color-foreground), var(--media-border-opacity));
+  border-radius: var(--media-radius);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.js .before-after__item {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.js .before-after__item--before {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+
+/* One focal point for both photos, so they stay aligned */
+.js .before-after__img {
+  object-position: var(--focal-point, center center) !important;
+}
+
+/* Kept for keyboards and screen readers. Pointer input is handled on the stage. */
+.js .before-after__range {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.js .before-after__handle {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  z-index: 2;
+  width: 0;
+  pointer-events: none;
+}
+
+.before-after__handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.1rem;
+  width: 0.2rem;
+  background: rgb(var(--color-base-background-1));
+  box-shadow: 0 0 0 0.1rem rgba(var(--color-base-text), 0.35);
+}
+
+.before-after__knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--knob);
+  height: var(--knob);
+  margin: calc(var(--knob) / -2) 0 0 calc(var(--knob) / -2);
+  border: 0.1rem solid rgba(var(--color-base-text), 0.35);
+  border-radius: 50%;
+  background: rgb(var(--color-base-background-1));
+  color: rgb(var(--color-base-text));
+  box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.before-after__knob svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+@media (hover: hover) {
+  .before-after__stage:hover .before-after__knob {
+    transform: scale(1.08);
+  }
+}
+
+.js .before-after__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.before-after__stage.is-dragging .before-after__knob {
+  transform: scale(1.12);
+}
+
+.js .before-after__range:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.before-after__stage:not(.is-pointer) .before-after__range:focus-visible ~ .before-after__handle .before-after__knob {
+  /* The transparent outline shows up in forced-colors mode, where shadows do not */
+  outline: 0.3rem solid transparent;
+  box-shadow: 0 0 0 0.3rem rgb(var(--color-base-background-1)), 0 0 0 0.6rem rgb(var(--color-base-text)),
+    0 0 0 0.8rem rgb(var(--color-base-background-1));
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .before-after__knob {
+    transition: none;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .before-after__header {
+    margin-bottom: 3rem;
+  }
+
+  .before-after__text {
+    font-size: 1.6rem;
+  }
+
+  .before-after__label {
+    top: 2rem;
+    padding: 0.6rem 1.6rem;
+    font-size: 1.4rem;
+  }
+
+  .before-after__item--before .before-after__label {
+    left: 2rem;
+  }
+
+  .before-after__item--after .before-after__label {
+    right: 2rem;
+  }
+
+  .before-after__stage {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .js .before-after__stage {
+    aspect-ratio: 16 / 10;
+  }
+}

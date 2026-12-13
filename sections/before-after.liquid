@@ -1,0 +1,272 @@
+{{ 'section-before-after.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'section-before-after.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign before_image = section.settings.before_image
+  assign after_image = section.settings.after_image
+  assign before_label = section.settings.before_label
+  assign after_label = section.settings.after_label
+  assign start_position = section.settings.start_position
+  assign after_share = 100 | minus: start_position
+  assign image_widths = '375, 550, 750, 1100, 1500, 2200'
+  assign image_sizes = '(min-width: 750px) 1100px, 135vw'
+-%}
+
+<div class="before-after color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="before-after__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="title {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="before-after__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <before-after-slider
+      class="before-after__stage"
+      style="--pos: {{ start_position | divided_by: 100.0 }}; --focal-point: {{ after_image.presentation.focal_point | default: 'center center' }};"
+      data-value-text="{{ 'sections.before_after.value_text' | t: before: '[before]', after: '[after]' | escape }}"
+    >
+      <figure class="before-after__item before-after__item--before">
+        {%- if before_image != blank -%}
+          {%- liquid
+            assign before_alt = before_image.alt | escape
+            if before_alt == blank
+              assign before_alt = before_label | escape
+            endif
+          -%}
+          {{
+            before_image
+            | image_url: width: 2200
+            | image_tag:
+              class: 'before-after__img',
+              loading: 'lazy',
+              draggable: 'false',
+              widths: image_widths,
+              sizes: image_sizes,
+              alt: before_alt
+          }}
+        {%- else -%}
+          <img
+            class="before-after__img"
+            src="{{ 'before-after-before.svg' | asset_url }}"
+            alt="{{ 'sections.before_after.before_alt' | t | escape }}"
+            width="1600"
+            height="1200"
+            loading="lazy"
+            draggable="false"
+          >
+        {%- endif -%}
+        {%- if before_label != blank -%}
+          <figcaption class="before-after__label">{{ before_label | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+
+      <figure class="before-after__item before-after__item--after">
+        {%- if after_image != blank -%}
+          {%- liquid
+            assign after_alt = after_image.alt | escape
+            if after_alt == blank
+              assign after_alt = after_label | escape
+            endif
+          -%}
+          {{
+            after_image
+            | image_url: width: 2200
+            | image_tag:
+              class: 'before-after__img',
+              loading: 'lazy',
+              draggable: 'false',
+              widths: image_widths,
+              sizes: image_sizes,
+              alt: after_alt
+          }}
+        {%- else -%}
+          <img
+            class="before-after__img"
+            src="{{ 'before-after-after.svg' | asset_url }}"
+            alt="{{ 'sections.before_after.after_alt' | t | escape }}"
+            width="1600"
+            height="1200"
+            loading="lazy"
+            draggable="false"
+          >
+        {%- endif -%}
+        {%- if after_label != blank -%}
+          <figcaption class="before-after__label">{{ after_label | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+
+      <input
+        class="before-after__range"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="{{ start_position }}"
+        autocomplete="off"
+        aria-label="{{ 'sections.before_after.slider_label' | t | escape }}"
+        aria-valuetext="{{ 'sections.before_after.value_text' | t: before: start_position, after: after_share | escape }}"
+      >
+      <span class="before-after__handle" aria-hidden="true">
+        <span class="before-after__knob">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
+          </svg>
+        </span>
+      </span>
+    </before-after-slider>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.before_after.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Small pieces, big change",
+      "label": "t:sections.before_after.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Same corner, a few good pieces. Slide to compare.",
+      "label": "t:sections.before_after.settings.text.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "t:sections.before_after.settings.before_image.label",
+      "info": "t:sections.before_after.settings.before_image.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "t:sections.before_after.settings.after_image.label",
+      "info": "t:sections.before_after.settings.after_image.info"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "default": "Before",
+      "label": "t:sections.before_after.settings.before_label.label"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "default": "After",
+      "label": "t:sections.before_after.settings.after_label.label"
+    },
+    {
+      "type": "range",
+      "id": "start_position",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.before_after.settings.start_position.label",
+      "info": "t:sections.before_after.settings.start_position.info"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.before_after.presets.name"
+    }
+  ]
+}
+{% endschema %}
